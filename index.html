@@ -1,0 +1,306 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stepfolio</title><script src="/latex.js"></script><script src="/purify.js"></script><link rel="stylesheet" href="/assets/katex.min.css"><script src="/assets/katex.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px "DM Sans",system-ui,sans-serif;color:#213632;background:#f4f5ee}button,select,textarea{font:inherit;color:inherit}button,select{background:#fff;border:1px solid #cfd6cd;border-radius:9px;padding:8px 13px;cursor:pointer}button:hover{background:#eff4e9}button:active{transform:translateY(1px)}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #819d49}header{height:62px;display:flex;align-items:center;gap:10px;padding:0 20px;background:#173a33;color:#fff}header strong{font:italic bold 25px Georgia;margin-right:auto}header strong:before{content:'∿';display:inline-grid;place-items:center;background:#d2ee92;color:#173a33;border-radius:8px;width:31px;height:31px;margin-right:10px}header button,header select{color:white;background:#24483f;border-color:#537066}header button:hover{background:#34594e}select{max-width:26vw}#viewport{position:absolute;inset:62px 0 0;overflow:hidden;touch-action:none;background-image:radial-gradient(#b9c6b8 1px,transparent 1px);cursor:grab}#world{position:absolute;transform-origin:0 0;width:max-content;cursor:auto}h1,h2{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.035em}h1{font-size:40px;max-width:640px;overflow-wrap:anywhere;margin:0 0 22px}h2{font-size:26px;max-width:570px;margin:12px 0}article,footer{width:max-content;min-width:620px;background:#fffefa;border:1px solid #cdd6ca;padding:22px 25px;border-radius:16px;box-shadow:0 5px 22px #233c2610}article{position:relative;margin-bottom:22px}article:after{content:'';position:absolute;left:32px;bottom:-23px;height:22px;border-left:2px solid #acbc9d}small{color:#526a57;font-weight:600}article p{max-width:568px;line-height:1.6;white-space:pre-wrap}article.review{border-color:#829f64}.formula{width:max-content;min-width:100%;padding:2px 10px;background:#f4f6ed;border-radius:8px;margin:8px 0}.copy{float:right;font-size:12px}footer{width:620px;min-width:0}textarea{width:100%;border:none;resize:vertical;background:transparent;outline:none;line-height:1.5}footer:focus-within{border-color:#74965a}#send,#next{background:#234e41;color:white}#status{white-space:pre-wrap;color:#644826}#status:empty{display:none}nav{position:fixed;bottom:16px;right:16px;display:flex;align-items:center;gap:3px;background:#fffefa;border:1px solid #cdd6ca;border-radius:12px;padding:5px;box-shadow:0 3px 18px #193d2317}nav button{border:0;background:transparent}#scale{font-size:13px;min-width:42px;text-align:center}.enter{animation:appear .28s ease-out}@keyframes appear{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}@media(prefers-reduced-motion:reduce){.enter{animation:none}}
+@page{size:A4;margin:15mm}@media print{header,nav,footer,.copy,article:after{display:none!important}body,#viewport{background:white}#viewport,#world{position:static;overflow:visible;transform:none!important;width:auto}article{width:100%;min-width:0;box-shadow:none;border:0;padding:8px 0}h1,h2,article p{max-width:none}.formula{min-width:0;background:none;break-inside:avoid}}
+dialog{width:min(520px,90vw);max-height:85vh;border:1px solid #acbcaa;border-radius:15px;padding:24px;color:inherit}dialog::backdrop{background:#132b2466}dialog h2{margin-top:0}dialog input,dialog textarea{width:100%;border:1px solid #bccbbf;padding:9px;border-radius:7px;font:inherit;margin:6px 0}dialog section{margin:12px 0}.actions,.tools{display:flex;gap:6px;margin-top:12px}.actions{justify-content:flex-end}.tools button{font-size:12px}@media print{.tools,dialog{display:none!important}}.handle{cursor:grab;touch-action:none;user-select:none}.handle:active{cursor:grabbing}article:has(.handle:active){z-index:3}#canvas.free article:after{display:none}footer{position:relative}@media print{article,footer{transform:none!important}}#links{width:1px;height:1px;overflow:visible;position:absolute;inset:0;pointer-events:none}#links path{stroke:#648679;stroke-width:2.5;fill:none}article:after{display:none}article,footer{position:absolute}#world{width:620px}.tex{font:18px/1.55 Georgia,serif}.tex p:has(.katex-display){max-width:none;width:max-content}.tex h2,.tex.page{margin-top:0}h2.tex p{font:inherit;margin:0}h2.tex{font:26px Georgia,serif}.tex p{max-width:565px;white-space:normal}.tex .katex-display{width:max-content;min-width:100%}.tex .bf,.tex .bfseries{font-weight:bold}.tex .it,.tex .itshape{font-style:italic}.inlineEditor textarea,.inlineEditor input{display:block;width:570px;border:1px solid #aac1b4;padding:10px;margin:8px 0;font:15px/1.5 monospace}.inlineEditor button{margin-right:8px}article.remote{background:#f1f5ed}.jump{font-size:13px}article [hidden]{display:none!important}@media print{#links,.remote,.jump{display:none!important}article{position:static!important}#world{width:auto}}.tex table{border-collapse:collapse;max-width:850px}.tex td{padding:5px 9px;border:1px solid #ccd6ca}.tex td p{margin:0}.source-error{max-width:568px;white-space:pre-wrap;color:#854323}</style>
+<header><strong>Stepfolio</strong><select id="projects" aria-label="Open project"></select><button id="fresh">New</button><select id="branches" aria-label="Active branch"></select><button id="delete">Delete project</button><button id="pdf">Export PDF</button></header>
+<div id="viewport" aria-label="Derivation canvas"><main id="world"><h1 id="title"></h1><svg id="links" aria-hidden="true"></svg><section id="canvas"></section><footer><textarea id="promptBox" rows="3" aria-label="Notebook prompt"></textarea><div><select id="mode" aria-label="Input mode"><option value="ask">Ask Claude</option><option value="write">Write directly</option></select> <button id="send"></button> <button id="next">Verify &amp; continue</button> <button id="finish">Verify &amp; finish</button></div><p id="status" role="status"></p></footer></main></div>
+<dialog id="dialog"><form id="form"><h2 id="dialogTitle"></h2><div id="fields"></div><p role="alert" id="formError"></p><div class="actions"><button type="button" id="cancel">Cancel</button><button id="commit">Save</button></div></form></dialog><nav aria-label="Canvas controls"><button id="minus" aria-label="Zoom out">−</button><span id="scale"></span><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit all</button><button id="latest">Current step</button></nav><script>
+const el=id=>document.getElementById(id), token=location.hash.slice(1);
+let project=null,busy=false;
+async function api(action,extra={}){const r=await fetch('/api',{method:'POST',headers:{'X-Notebook':token},body:JSON.stringify({action,id:project?.id,rev:project?.rev,...extra})});const value=await r.json();if(!r.ok)throw Error(value.error);return value}
+function append(parent,tag,value){const node=document.createElement(tag);node.textContent=value;parent.append(node);return node}
+const view=el('viewport'),world=el('world'),editor=el('promptBox');
+let x=0,y=0,z=1,drag=null;
+function paint(){
+ world.style.transform='translate('+x+'px,'+y+'px) scale('+z+')';
+ view.style.backgroundSize=24*z+'px '+24*z+'px';
+ view.style.backgroundPosition=x+'px '+y+'px';
+ el('scale').textContent=Math.round(z*100)+'%';
+}
+function current(){
+ z=Math.min(1,(view.clientWidth-36)/620);
+ const footer=document.querySelector('footer');
+ x=(view.clientWidth-620*z)/2-footer.offsetLeft*z;
+ y=Math.min(40,view.clientHeight-80-(footer.offsetTop+footer.offsetHeight)*z);
+ paint();
+}
+function fit(){
+ const rects=Array.from(world.querySelectorAll('h1,article,footer'),n=>n.getBoundingClientRect());
+ const origin=view.getBoundingClientRect();
+ const left=(Math.min(...rects.map(r=>r.left))-origin.left-x)/z;
+ const right=(Math.max(...rects.map(r=>r.right))-origin.left-x)/z;
+ const top=(Math.min(...rects.map(r=>r.top))-origin.top-y)/z;
+ const bottom=(Math.max(...rects.map(r=>r.bottom))-origin.top-y)/z;
+ z=Math.min(1,(view.clientWidth-40)/(right-left),(view.clientHeight-100)/(bottom-top));
+ x=(view.clientWidth-(right-left)*z)/2-left*z;y=28-top*z;paint();
+}
+function zoom(factor,cx=view.clientWidth/2,cy=view.clientHeight/2){
+ const next=Math.max(Math.min(z,.04),Math.min(4,z*factor));
+ x=cx-(cx-x)*next/z;y=cy-(cy-y)*next/z;z=next;paint();
+}
+view.onwheel=e=>{
+ e.preventDefault();
+ if(e.ctrlKey||e.metaKey)zoom(Math.exp(-e.deltaY*.008),e.clientX,e.clientY-view.offsetTop);
+ else{x-=e.shiftKey?e.deltaY:e.deltaX;y-=e.shiftKey?0:e.deltaY;paint()}
+};
+view.onpointerdown=e=>{
+ if(e.button!==1 && (e.button!==0||e.target.closest('article,footer,h1')))return;
+ e.preventDefault();drag=[e.clientX-x,e.clientY-y];view.setPointerCapture(e.pointerId);view.style.cursor='grabbing';
+};
+view.onpointermove=e=>{if(drag){x=e.clientX-drag[0];y=e.clientY-drag[1];paint()}};
+view.onlostpointercapture=()=>{drag=null;view.style.cursor='grab'};
+el('plus').onclick=()=>zoom(1.25);el('minus').onclick=()=>zoom(.8);
+el('latest').onclick=current;el('fit').onclick=fit;
+function choose(label,options){
+ const select=document.createElement('select');select.setAttribute('aria-label',label);
+ for(const [name,value] of options)select.add(new Option(name,value));
+ return select;
+}
+const dialog=el('dialog'),fields=el('fields');
+function form(title,submit,build){
+ if(busy||editing)return;
+ el('dialogTitle').textContent=title;el('commit').textContent=submit;fields.replaceChildren();
+ el('formError').textContent='';const save=build();
+ el('form').onsubmit=async e=>{e.preventDefault();let args;try{args=save()}catch(error){el('formError').textContent=error.message;return}if(!args)return;dialog.close();await run(...args)};
+ dialog.showModal();
+}
+function renderDocument(parent,source){
+ const generator=new latexjs.HtmlGenerator({hyphenate:false});
+ const fragment=latexjs.parse(source,{generator}).domFragment();
+ const wrapper=document.createElement('div');wrapper.append(fragment);
+ const clean=DOMPurify.sanitize(wrapper.innerHTML,{RETURN_DOM_FRAGMENT:true,FORBID_TAGS:['img','style','input','button','iframe','object','form'],FORBID_ATTR:['id']});
+ parent.replaceChildren(clean);parent.classList.add('tex');
+}
+function renderSource(parent,source,strict=true){
+ try{renderDocument(parent,source);return}catch{/* Some document environments need a dedicated renderer. */}
+ parent.replaceChildren();parent.classList.add('tex');
+ function prose(target,text){
+  for(const paragraph of text.split(/\n\s*\n/)){
+   const part=paragraph.replace(/\\(?:medskip|bigskip|smallskip)\b/g,' ').trim();
+   if(!part)continue;
+   const block=document.createElement('div');
+   try{renderDocument(block,part)}catch(error){
+    if(strict)throw error;
+    block.textContent=part;block.title=error.message;block.className='source-error';
+   }
+   target.append(block);
+  }
+ }
+ const pieces=/\\\[([\s\S]*?)\\\]|\$\$([\s\S]*?)\$\$|(?:\\begin\{center\}\s*)?\\begin\{tabular\}\{([lcr| ]+)\}([\s\S]*?)\\end\{tabular\}(?:\s*\\end\{center\})?/g;
+ let last=0;
+ for(const match of source.matchAll(pieces)){
+  prose(parent,source.slice(last,match.index));last=match.index+match[0].length;
+  if(match[3]){
+   const table=append(parent,'table','');
+   for(const row of match[4].replace(/\\hline\b/g,'').trim().split(/\\\\/)){
+    if(!row.trim())continue;
+    const tr=append(table,'tr','');
+    for(const cell of row.split(/(?<!\\)&/))prose(append(tr,'td',''),cell);
+   }
+  }else{
+   const formula=append(parent,'div','');
+   katex.render(match[1]??match[2],formula,{displayMode:true,throwOnError:strict});
+  }
+ }
+ prose(parent,source.slice(last));
+}
+function displaySource(parent,source){
+ try{renderSource(parent,source,false)}catch(error){parent.textContent=source;parent.title=error.message}
+}
+let editing=false;
+function editCard(step,index,card){
+ if(busy||editing)return;
+ editing=true;
+ const panel=append(card,'section','');panel.className='inlineEditor';
+ Array.from(card.children).forEach(n=>{if(n!==panel)n.hidden=true});
+ const title=append(panel,'input','');title.value=step.title;title.setAttribute('aria-label','Step title');
+ const source=append(panel,'textarea','');source.value=step.source;source.rows=8;source.setAttribute('aria-label','LaTeX source');
+ const problem=append(panel,'p','');problem.setAttribute('role','alert');
+ const save=append(panel,'button','Save');const cancel=append(panel,'button','Cancel');
+ function close(){editing=false;panel.remove();Array.from(card.children).forEach(n=>n.hidden=false);layout()}
+ cancel.onclick=close;
+ save.onclick=async()=>{
+  if(busy)return;
+  if(!title.value.trim()||!source.value.trim()){problem.textContent='Enter a title and LaTeX content.';return}
+  try{
+   renderSource(document.createElement('div'),source.value);
+   busy=true;save.disabled=cancel.disabled=true;
+   project=await api('edit',{index,step:{title:title.value,source:source.value}});
+   editing=false;draw(false);
+  }catch(e){problem.textContent=e.message}
+  finally{busy=false;save.disabled=cancel.disabled=false}
+ };
+ source.onkeydown=e=>{if(e.key==='Escape')cancel.click();if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();save.click()}};
+ source.focus({preventScroll:true});layout();
+}
+let graph=[],tail=null,activeLane=0;
+function layout(){
+ const footer=document.querySelector('footer'),lanes=[];
+ for(const node of graph)lanes[node.lane]=Math.max(lanes[node.lane]||620,node.card.offsetWidth);
+ const laneX=lane=>Array.from({length:lane},(_,i)=>(lanes[i]||620)+128).reduce((a,b)=>a+b,0);
+ const start=el('title').offsetHeight+24;
+ const svg=el('links');svg.replaceChildren();
+ function place(node,point){
+  node.x=point[0];node.y=point[1];node.card.style.left=node.x+'px';node.card.style.top=node.y+'px';
+ }
+ function connect(a,b){
+  const side=b.lane!==a.lane && b.x>=a.x+a.card.offsetWidth+20;
+  const ax=a.x+(side?a.card.offsetWidth:42),ay=a.y+(side?a.card.offsetHeight/2:a.card.offsetHeight);
+  const bx=b.x+(side?0:42),by=b.y+(side?b.card.offsetHeight/2:0);
+  const mid=side?(ax+bx)/2:(ay+by)/2;
+  const line=document.createElementNS('http://www.w3.org/2000/svg','path');
+  line.setAttribute('d',side?'M'+ax+' '+ay+' C'+mid+' '+ay+' '+mid+' '+by+' '+bx+' '+by:'M'+ax+' '+ay+' C'+ax+' '+mid+' '+bx+' '+mid+' '+bx+' '+by);
+  svg.append(line);
+ }
+ for(const n of graph){
+  const parent=n.parent;
+  const side=parent&&n.lane!==parent.lane;
+  place(n,n.card.canvasPoint||[side?Math.max(laneX(n.lane),parent.x+parent.card.offsetWidth+128):parent?parent.x:laneX(n.lane),parent?parent.y+(side?0:parent.card.offsetHeight+48):start]);
+  if(parent)connect(parent,n);
+ }
+ const composer={card:footer,lane:activeLane};
+ const fork=tail&&activeLane!==tail.lane;
+ place(composer,[fork?Math.max(laneX(activeLane),tail.x+tail.card.offsetWidth+128):tail?tail.x:0,tail?tail.y+(fork?0:tail.card.offsetHeight+48):start]);
+ if(tail)connect(tail,composer);
+}
+function moveHandle(handle,card,index){
+ let start=null;
+ handle.onpointerdown=e=>{
+  if(busy||editing||e.button!==0)return;
+  e.preventDefault();e.stopPropagation();
+  busy=true;
+  start={point:card.canvasPoint||[card.offsetLeft,card.offsetTop],previous:card.canvasPoint,x:e.clientX,y:e.clientY,scale:z};
+  handle.setPointerCapture(e.pointerId);
+ };
+ handle.onpointermove=e=>{
+  if(!start)return;
+  card.canvasPoint=[Math.round(start.point[0]+(e.clientX-start.x)/start.scale),Math.round(start.point[1]+(e.clientY-start.y)/start.scale)];
+  layout();
+ };
+ handle.onlostpointercapture=()=>{
+  if(start){card.canvasPoint=start.previous;start=null;busy=false;layout()}
+ };
+ handle.onpointerup=async e=>{
+  if(!start)return;
+  const before=start;start=null;
+  if(e.clientX===before.x && e.clientY===before.y){card.canvasPoint=before.previous;layout();busy=false;return}
+  card.canvasPoint=[Math.round(before.point[0]+(e.clientX-before.x)/before.scale),Math.round(before.point[1]+(e.clientY-before.y)/before.scale)];
+  layout();
+  try{project=await api('move',{index,position:card.canvasPoint});el('status').textContent='Position saved.'}
+  catch(error){card.canvasPoint=before.previous;layout();el('status').textContent=error.message}
+  finally{busy=false}
+ };
+}
+function cardTools(card,i,steps){
+ const bar=append(card,'div','');bar.className='tools';
+ const handle=append(bar,'button','⠿ Move');handle.className='handle';handle.title='Drag to move this step';moveHandle(handle,card,i);
+ function tool(label,click){const b=append(bar,'button',label);b.onclick=click}
+ tool('Edit',()=>editCard(steps[i],i,card));
+ tool('Branch here',()=>form('Branch from step '+(i+1),'Create branch',()=>{
+  const input=append(fields,'input','');input.placeholder='Branch name';input.required=true;
+  return ()=>['branch',{index:i,name:input.value}];
+ }));
+ if(steps.length>1)tool('Merge with…',()=>form('Merge step '+(i+1),'Merge steps',()=>{
+  const list=choose('Step to merge',steps.flatMap((s,j)=>i===j?[]:[[(j+1)+'. '+s.title,j]]));fields.append(list);
+  append(fields,'p','Both steps will become one card in their original order.');
+  return ()=>['merge',{index:i,other:Number(list.value)}];
+ }));
+ tool('Delete box',()=>form('Delete step '+(i+1)+'?','Delete box',()=>{
+  append(fields,'p','Remove “'+steps[i].title+'” from the current branch?');
+  return ()=>['delete_card',{index:i}];
+ }));
+
+}
+el('cancel').onclick=()=>dialog.close();
+el('mode').onchange=updateComposer;
+el('delete').onclick=()=>form('Delete project?','Delete project',()=>{
+ append(fields,'p','Delete “'+project.title+'” and all its branches? This cannot be undone.');
+ return ()=>['delete',{}];
+});
+el('branches').onchange=e=>run('switch',{name:e.target.value});
+
+function draw(center=true){
+ const pending=project?.candidate;
+ el('title').textContent=project?.title||'Begin a notebook';
+ el('canvas').replaceChildren();graph=[];tail=null;activeLane=0;
+ const active=project?.active||'Main';
+ const branches=new Map(Object.entries(project?.branches||{}));if(project)branches.set(active,project);
+ const order=[...new Set(['Main',...(project?.branchOrder||[]),...branches.keys()])].filter(n=>branches.has(n));
+ const shared=new Map();
+ order.forEach((name,lane)=>{
+  const path=branches.get(name);
+  const steps=[...path.steps,...(path.candidate?[path.candidate]:[])];
+  let parent=null;
+  steps.forEach((step,i)=>{
+   const key=(parent?.key||'')+'/'+step.uid;
+   let n=shared.get(key);
+   if(!n){
+    n={key,lane,parent,card:append(el('canvas'),'article','')};graph.push(n);shared.set(key,n);
+   }
+   if(!n.step||name===active)Object.assign(n,{step,i,name,steps,pending:step===path.candidate});
+   parent=n;
+  });
+  if(name===active){tail=parent;activeLane=lane}
+ });
+ for(const n of graph){
+  const {card,step,i,name,steps}=n;
+  card.canvasPoint=step.position;
+  card.className=name!==active?'remote':n.pending?'review enter':'';
+  const copy=append(card,'button','Copy LaTeX');copy.className='copy';
+  copy.onclick=async()=>{try{await navigator.clipboard.writeText(step.source);copy.textContent='Copied'}catch{copy.textContent='Copy failed'}};
+  append(card,'small',name+' · Step '+(i+1)+(n.pending?' · Awaiting review':' · Verified'));
+  const heading=append(card,'h2','');displaySource(heading,step.title);
+  const body=append(card,'div','');displaySource(body,step.source);
+  if(name===active)cardTools(card,i,steps);
+  else{const jump=append(card,'button','Open '+name);jump.className='jump';jump.onclick=()=>run('switch',{name})}
+ }
+ el('delete').hidden=!project;el('branches').hidden=!project;
+ el('branches').replaceChildren(...[active,...Object.keys(project?.branches||{})].map(name=>new Option(name,name)));
+ updateComposer();el('pdf').disabled=!project;
+ document.title=project?.title||'Stepfolio';layout();if(center)current();
+}
+function updateComposer(){
+ const direct=el('mode').value==='write',pending=!!project?.candidate;
+ editor.placeholder=direct?'Write LaTeX prose with $inline$ or display equations…':pending?'What would you like to explore next?':'Describe a derivation, calculation, or note…';
+ el('send').textContent=direct?'Save note':pending?'Verify & continue':'Send';
+ el('next').textContent='Revise step';el('next').hidden=el('finish').hidden=direct||!pending;
+}
+async function refresh(){
+ const list=await api('list');
+ el('projects').replaceChildren(new Option('Open project…',''),...list.map(p=>new Option(p.title,p.id)));
+ el('projects').value=project?.id||'';
+}
+async function run(action,extra={}){
+ if(busy||editing)return;
+ busy=true;
+ const controls=document.querySelectorAll('header button,header select,footer button,textarea');
+ controls.forEach(n=>n.disabled=true);
+ el('status').textContent=['start','add','next','revise'].includes(action)?'Waiting for Claude…':'Updating project…';
+ try{
+  project=await api(action,extra);if(['open','delete','start','add','next','revise','manual'].includes(action))editor.value='';draw();if(action==='branch')fit();
+  await refresh();el('status').textContent=action==='delete'?'Project deleted.':'Saved locally.';
+ }catch(e){el('status').textContent=e.message;if(action==='switch')el('branches').value=project.active||'Main'}
+ finally{busy=false;controls.forEach(n=>n.disabled=false);el('pdf').disabled=!project;editor.focus({preventScroll:true})}
+}
+el('send').onclick=()=>{
+ const prompt=editor.value.trim();
+ if(el('mode').value==='write'){
+  if(!prompt)return;
+  try{renderSource(document.createElement('div'),prompt)}catch(error){el('status').textContent=error.message;return}
+  run('manual',{step:{title:'Note '+((project?.steps.length||0)+1),source:prompt}});return;
+ }
+ if(project?.candidate){run('next',{prompt:prompt||'I verified this step. Give the next step.'});return}
+ if(prompt)run(project?'add':'start',{prompt});
+};
+el('next').onclick=()=>{const prompt=editor.value.trim();if(prompt)run('revise',{prompt});else editor.focus()};
+el('finish').onclick=()=>run('finish');
+window.onbeforeprint=()=>document.querySelectorAll('.katex-display').forEach(n=>{n.style.zoom=Math.min(1,674/n.offsetWidth)});
+window.onafterprint=()=>document.querySelectorAll('.katex-display').forEach(n=>n.style.zoom='');
+el('pdf').onclick=()=>print();
+el('fresh').onclick=()=>{if(busy||editing)return;project=null;el('projects').value='';editor.value='';el('status').textContent='';draw();editor.focus({preventScroll:true})};
+el('projects').onchange=e=>{if(e.target.value)run('open',{id:e.target.value})};
+editor.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();el('send').click()}};
+document.fonts.ready.then(layout);window.addEventListener('resize',layout);
+draw();refresh().catch(e=>el('status').textContent=e.message);editor.focus({preventScroll:true});
+</script></html>

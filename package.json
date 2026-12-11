@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "dompurify": "^3.5.1",
+    "katex": "^0.16.22",
+    "latex.js": "^0.12.6"
+  }
+}
